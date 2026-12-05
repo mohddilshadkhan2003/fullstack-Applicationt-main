@@ -1,0 +1,17 @@
+# Local development database only. Do not expose this unauthenticated MongoDB service publicly.
+services:
+  mongodb:
+    image: mongo:7
+    container_name: portfolio-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongodb_data:

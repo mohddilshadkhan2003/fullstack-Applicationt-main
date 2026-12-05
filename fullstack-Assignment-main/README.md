@@ -1,25 +1,23 @@
 # Fullstack Portfolio & Agency Website
 
-This application pairs a Java 17 and Spring Boot REST API with a vanilla JavaScript website for showcasing projects and clients, collecting enquiries, and managing demo content.
+A Java 17 / Spring Boot REST API and vanilla JavaScript website for showing projects and clients, receiving contact enquiries, and collecting newsletter subscriptions. The admin page is included as a learning demo; it does not have login or access control.
 
 ## Stack
 
-- Java 17, Spring Boot 4.0.1, Spring Data MongoDB
-- MongoDB local or Atlas
-- HTML, CSS, vanilla JavaScript
+- Java 17 and Spring Boot 4.0.1
+- Spring Data MongoDB
+- HTML, CSS, and vanilla JavaScript
 - Maven Wrapper
 
-## Run locally
+## Quick start
 
-From this directory, set the MongoDB URI and start the backend:
+See the [repository README](../README.md) for prerequisites, MongoDB setup, run commands, and the security note. In short, from this directory:
 
 ```bash
-export SPRING_DATA_MONGODB_URI="mongodb://localhost:27017/backend"
+docker compose up -d mongodb
 cd backend
 ./mvnw spring-boot:run
 ```
-
-On Windows PowerShell, set the variable with `$env:SPRING_DATA_MONGODB_URI="mongodb://localhost:27017/backend"` and run `./mvnw.cmd spring-boot:run`. The API defaults to `http://localhost:8080`.
 
 In another terminal, serve the frontend:
 
@@ -28,9 +26,29 @@ cd frontend
 python -m http.server 5500
 ```
 
-Visit `http://localhost:5500/` or `http://localhost:5500/admin.html`. Set `APP_CORS_ALLOWED_ORIGINS` to the frontend origin(s) when they differ from the local defaults. The frontend's deployed API base URL is in `frontend/js/api.js`.
+The API is at `http://localhost:8080`; the website is at `http://localhost:5500`.
 
-## Routes
+## Run tests
+
+From `backend/`:
+
+```bash
+./mvnw test
+```
+
+On Windows, use `./mvnw.cmd` instead of `./mvnw`.
+
+## Configuration
+
+| Variable | Local default | What it controls |
+| --- | --- | --- |
+| `SPRING_DATA_MONGODB_URI` | `mongodb://localhost:27017/backend` | MongoDB connection |
+| `PORT` | `8080` | API listening port |
+| `APP_CORS_ALLOWED_ORIGINS` | `http://localhost:5500,http://127.0.0.1:5500` | Frontend origins allowed to call the API |
+
+The `.env.example` file shows these development values. It is safe to copy for local use, but never put passwords or production secrets in a committed example file.
+
+## API routes
 
 | Method | Route | Purpose |
 | --- | --- | --- |
@@ -39,6 +57,6 @@ Visit `http://localhost:5500/` or `http://localhost:5500/admin.html`. Set `APP_C
 | `GET` / `POST` | `/contact` | List or submit enquiries |
 | `GET` / `POST` | `/subscribe` | List or add subscribers |
 
-## Security
+## Demo security warning
 
-The dashboard and its API routes are not protected by authentication in this demo. Add server-side authorization before deploying with real data. Keep MongoDB credentials in environment variables, use HTTPS, and restrict CORS to trusted origins.
+The admin page and its APIs are not protected by authentication. Do not use this demo with real private data or expose it publicly before adding server-side authentication and authorization.
