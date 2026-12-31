@@ -2,6 +2,8 @@
 
 A Java 17 / Spring Boot REST API and vanilla JavaScript website for showing projects and clients, receiving contact enquiries, and collecting newsletter subscriptions. The admin page is included as a learning demo; it does not have login or access control.
 
+For the component map, request field rules, local development details, and guidance for extending the code, see the [developer guide](DEVELOPMENT.md). For the complete beginner setup, see the [repository README](../README.md).
+
 ## Stack
 
 - Java 17 and Spring Boot 4.0.1

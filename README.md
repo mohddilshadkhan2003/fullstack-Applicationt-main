@@ -1,6 +1,8 @@
 # Full-Stack Portfolio & Agency Website
 
-A simple full-stack website for a consultation, design, and marketing agency.
+A small, end-to-end portfolio and agency website built to demonstrate a browser-based frontend, a Java REST API, and MongoDB working together. The repository is suitable for learning and interview walkthroughs; it is not a production-ready admin system.
+
+For the developer-oriented architecture map, API contracts, and extension workflow, see [`fullstack-Assignment-main/DEVELOPMENT.md`](fullstack-Assignment-main/DEVELOPMENT.md).
 
 ## What This Project Does
 
@@ -70,9 +72,13 @@ fullstack-Applicationt-main/
     │   ├── admin.html           Demo admin page
     │   ├── css/                 Website styles
     │   └── js/                  Website behavior and API calls
+    ├── DEVELOPMENT.md           Architecture, API contract, and contributor guide
+    ├── backend.zip              Packaged snapshot; not used by the build
     ├── docker-compose.yml       Starts MongoDB
     └── .env.example             Example environment settings
 ```
+
+The runnable source is in `backend/` and `frontend/`. The checked-in `backend.zip` is a separate historical snapshot; Maven builds the directory source and does not read the archive.
 
 ## Requirements
 
@@ -245,7 +251,7 @@ The sample values are in `fullstack-Assignment-main/.env.example`. They are safe
 
 ## API Endpoints
 
-The backend provides these REST API routes:
+The backend provides these routes. All successful responses are JSON; validation failures return HTTP 400 with a `message` and a `fields` object.
 
 | Method | URL | Purpose |
 |---|---|---|
@@ -259,6 +265,29 @@ The backend provides these REST API routes:
 | `POST` | `/subscribe` | Add an email subscriber |
 
 For example, open `http://localhost:8080/projects` in a browser to view project data.
+
+Example project request body:
+
+```json
+{
+  "name": "Brand refresh",
+  "imageUrl": "https://example.com/project.jpg",
+  "description": "A sample project description."
+}
+```
+
+Example contact request body:
+
+```json
+{
+  "fullName": "Jamie Example",
+  "email": "jamie@example.com",
+  "mobile": "1234567890",
+  "city": "London"
+}
+```
+
+`POST /clients` accepts `name` (required), `imageUrl`, `description`, and `designation`. `POST /subscribe` accepts `email` (required and valid); emails are trimmed and lowercased before storage, and repeat subscriptions return the existing record. The field limits and all request shapes are documented in the [developer guide](fullstack-Assignment-main/DEVELOPMENT.md#request-data-contracts).
 
 ## How the Pieces Work Together
 
